@@ -17,15 +17,14 @@ variable "action_group_short_name" {
   }
 }
 
-variable "webhook_url" {
-  type        = string
-  description = "Webhook URL for the action group receiver"
+variable "webhook_receivers" {
+  type        = map(string)
+  description = "Webhook receivers of the action group. Every alert is sent to all of them."
   sensitive   = true
-}
-
-variable "webhook_receiver_name" {
-  type        = string
-  description = "Display name for the webhook receiver in the action group"
+  validation {
+    condition     = length(var.webhook_receivers) > 0
+    error_message = "At least one webhook receiver is required."
+  }
 }
 
 variable "alerts" {

@@ -3,10 +3,13 @@ resource "azurerm_monitor_action_group" "this" {
   resource_group_name = var.resource_group_name
   short_name          = var.action_group_short_name
 
-  webhook_receiver {
-    name                    = var.webhook_receiver_name
-    service_uri             = var.webhook_url
-    use_common_alert_schema = true
+  dynamic "webhook_receiver" {
+    for_each = nonsensitive(toset(keys(var.webhook_receivers)))
+    content {
+      name                    = webhook_receiver.value
+      service_uri             = var.webhook_receivers[webhook_receiver.value]
+      use_common_alert_schema = true
+    }
   }
 }
 
